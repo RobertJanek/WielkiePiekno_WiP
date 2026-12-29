@@ -542,6 +542,10 @@
             gap: 10px;
         }
 
+        .stop-actions.is-single {
+            grid-template-columns: 1fr;
+        }
+
         .btn-visited,
         .btn-map {
             display: inline-flex;
@@ -590,6 +594,60 @@
         .btn-map:active,
         .btn-visited:active {
             transform: scale(0.98);
+        }
+
+        /* Czerwona sekcja collapsible (ukrywana informacja) */
+        .alert-details {
+            border: 1px solid color-mix(in srgb, #dc2626 45%, var(--border-color));
+            border-radius: 12px;
+            background-color: color-mix(in srgb, #dc2626 10%, var(--bg-card));
+            overflow: hidden;
+        }
+
+        .alert-summary {
+            list-style: none;
+            cursor: pointer;
+            padding: 12px 14px;
+            min-height: 44px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            font-size: 0.875rem;
+            font-weight: 700;
+            color: #dc2626;
+            user-select: none;
+        }
+
+        [data-theme="dark"] .alert-summary {
+            color: #f87171;
+        }
+
+        .alert-summary::-webkit-details-marker {
+            display: none;
+        }
+
+        .alert-summary .chevron {
+            width: 18px;
+            height: 18px;
+            color: currentColor;
+            transition: transform 0.25s ease;
+        }
+
+        .alert-details[open] > .alert-summary {
+            border-bottom: 1px solid color-mix(in srgb, #dc2626 30%, var(--border-color));
+        }
+
+        .alert-details[open] > .alert-summary .chevron {
+            transform: rotate(180deg);
+        }
+
+        .alert-body {
+            padding: 12px 14px;
+            font-size: 0.86rem;
+            line-height: 1.5;
+            color: var(--text-main);
+            background-color: color-mix(in srgb, #dc2626 6%, var(--bg-info));
         }
 
         /* Lista linków w sekcji "Dla spragnionych więcej" */
@@ -684,9 +742,9 @@
             <div class="progress-box">
                 <div class="progress-meta">
                     <span>Postęp trasy</span>
-                    <strong id="progressText">Odwiedzone: 0 / 5</strong>
+                    <strong id="progressText">Odwiedzone: 0 / 6</strong>
                 </div>
-                <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="5" aria-valuenow="0" id="progressBar">
+                <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="6" aria-valuenow="0" id="progressBar">
                     <div class="progress-fill" id="progressFill"></div>
                 </div>
             </div>
@@ -741,29 +799,72 @@
                             <figcaption class="stop-caption">Taras Jepa Gambardelli z widokiem na Koloseum — kadr z „Wielkiego piękna”</figcaption>
                         </figure>
 
-                        <div class="info-grid">
-                            <div class="info-row">
-                                <span class="info-label">Godziny:</span>
-                                <span class="info-value">Dostępne całą dobę</span>
-                            </div>
-                            <div class="info-row">
-                                <span class="info-label">Wstęp:</span>
-                                <span class="info-value">Bezpłatny</span>
-                            </div>
-                            <div class="info-row">
-                                <span class="info-label">Wskazówka:</span>
-                                <span class="info-value">Najlepsze światło do zdjęć jest rano, zanim pojawi się duży ruch.</span>
-                            </div>
-                        </div>
-
                         <textarea class="note-box" placeholder="Twoja notatka do tego punktu (zapisuje się automatycznie)..."></textarea>
+
+                        <div class="stop-actions is-single">
+                            <label class="btn-visited">
+                                <input type="checkbox" class="visited-checkbox">
+                                <span>Odwiedzone</span>
+                            </label>
+                        </div>
+                    </div>
+                </details>
+            </div>
+
+            <!-- ────────── PODPUNKT: PRZEJAZD ────────── -->
+            <div class="stop-card" data-stop-id="punkt-przejazd">
+                <details>
+                    <summary class="stop-summary">
+                        <span class="stop-number">2</span>
+                        <div class="stop-heading">
+                            <h2 class="stop-title">Przejazd</h2>
+                            <p class="stop-meta">Logistyka • Komunikacja miejska i pieszo</p>
+                        </div>
+                        <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+                    </summary>
+
+                    <div class="stop-body">
+                        <p class="stop-description">
+                            Przejazd z Ciampino do Wzgórz Janiculum przez dworzec Termini
+                        </p>
+
+                        <a class="btn-map" href="https://maps.app.goo.gl/FYamjt7c8WdZqkKn7" target="_blank" rel="noopener noreferrer">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                            Dojazd na dworzec Termini
+                        </a>
+
+                        <p class="stop-description">
+                            Następna część trasy - lepiej wybrać autobus 64: jedzie przez most obok Świętego Anioła (mosty Watykańskie) + 870<br>
+                            lub: autobus 75: jedzie obok Colosseum + 870
+                        </p>
+
+                        <a class="btn-map" href="https://maps.app.goo.gl/ULYdtmbh6Rq22swY7" target="_blank" rel="noopener noreferrer">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                            przejazd autobusem na wzgórze Janiculum
+                        </a>
+
+                        <details class="alert-details">
+                            <summary class="alert-summary">
+                                <span>Ważna informacja (kliknij, aby rozwinąć)</span>
+                                <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+                            </summary>
+                            <div class="alert-body">
+                                <p><strong>Komunikacja – system Tap&amp;Go: jedna osoba = jedna karta!</strong></p>
+                                <p>Miasto samo kalkuluje „najlepszą taryfę”. Jeśli w ciągu 24 godzin odbijesz kartę więcej niż 5 razy, system automatycznie zamieni opłatę w bilet dobowy (8,50 € zamiast płacenia 1,50 € za każdy kolejny przejazd).</p>
+                                <p>W rzymskich autobusach, tramwajach i trolejbusach nie odbijasz karty przy wysiadaniu.</p>
+                                <p>Podczas kontroli trzeba zbliżyć dokładnie ten sam nośnik (telefon, kartę).</p>
+                                <p><strong>UWAGA:</strong> Brak ponownego „tapnięcia” przy przesiadce: Nawet jeśli pierwsza opłata została pobrana poprawnie i nadal nie minęło 100 minut, brak przyłożenia karty do czytnika w kolejnym autobusie lub tramwaju sprawi, że system nie odnotuje Twojej obecności w tym konkretnym pojeździe – to najczęstsza przyczyna mandatów wśród turystów.</p>
+                            </div>
+                        </details>
+
+                        <textarea class="note-box" placeholder="Twoje notatki o przejazdach (linie, przesiadki, bilety)..."></textarea>
 
                         <div class="stop-actions">
                             <label class="btn-visited">
                                 <input type="checkbox" class="visited-checkbox">
                                 <span>Odwiedzone</span>
                             </label>
-                            <a class="btn-map" href="https://www.google.com/maps/search/?api=1&query=Rynek+Glowny" target="_blank" rel="noopener noreferrer">
+                            <a class="btn-map" href="https://maps.app.goo.gl/6THMX9TzA7mBovJV9" target="_blank" rel="noopener noreferrer">
                                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
                                 Pokaż na mapie
                             </a>
@@ -776,7 +877,7 @@
             <div class="stop-card" data-stop-id="punkt-2">
                 <details>
                     <summary class="stop-summary">
-                        <span class="stop-number">2</span>
+                        <span class="stop-number">3</span>
                         <div class="stop-heading">
                             <h2 class="stop-title">Punkt Widokowy na Wzgórzu</h2>
                             <p class="stop-meta">15 min spacerem • Panorama miasta</p>
@@ -836,7 +937,7 @@
             <div class="stop-card" data-stop-id="punkt-3">
                 <details>
                     <summary class="stop-summary">
-                        <span class="stop-number">3</span>
+                        <span class="stop-number">4</span>
                         <div class="stop-heading">
                             <h2 class="stop-title">Muzeum Historii Lokalnej</h2>
                             <p class="stop-meta">45 min • Wystawa stała</p>
@@ -896,7 +997,7 @@
             <div class="stop-card" data-stop-id="punkt-4">
                 <details>
                     <summary class="stop-summary">
-                        <span class="stop-number">4</span>
+                        <span class="stop-number">5</span>
                         <div class="stop-heading">
                             <h2 class="stop-title">Zabytkowy Park Miejski</h2>
                             <p class="stop-meta">20 min spacerem • Odpoczynek</p>
@@ -956,7 +1057,7 @@
             <div class="stop-card" data-stop-id="punkt-5">
                 <details>
                     <summary class="stop-summary">
-                        <span class="stop-number">5</span>
+                        <span class="stop-number">6</span>
                         <div class="stop-heading">
                             <h2 class="stop-title">Kawiarnia w Centrum (Meta)</h2>
                             <p class="stop-meta">Zakończenie trasy • Kawa i ciasto</p>
