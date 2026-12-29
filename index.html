@@ -1,0 +1,1180 @@
+<!DOCTYPE html>
+<html lang="pl" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Tematyczna wycieczka po Rzymie: Śladami Jepa Gambardelli</title>
+    <style>
+        
+        :root {
+            /* Motyw jasny (domyślny) */
+            --bg-outer: #e2e8f0;
+            --bg-app: #f8fafc;
+            --bg-card: #ffffff;
+            --bg-card-hover: #f1f5f9;
+            --bg-info: #f1f5f9;
+            --text-main: #0f172a;
+            --text-muted: #64748b;
+            --border-color: #e2e8f0;
+            --accent: #2563eb;
+            --accent-hover: #1d4ed8;
+            --accent-soft: #eff6ff;
+            --success: #10b981;
+            --success-soft: #ecfdf5;
+            --success-border: #a7f3d0;
+            --shadow-app: 0 20px 40px -15px rgba(15, 23, 42, 0.15);
+            --shadow-card: 0 2px 6px rgba(15, 23, 42, 0.04);
+            --radius: 16px;
+        }
+
+        [data-theme="dark"] {
+            --bg-outer: #020617;
+            --bg-app: #0f172a;
+            --bg-card: #1e293b;
+            --bg-card-hover: #273449;
+            --bg-info: #0f172a;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --border-color: #334155;
+            --accent: #3b82f6;
+            --accent-hover: #60a5fa;
+            --accent-soft: rgba(59, 130, 246, 0.15);
+            --success: #10b981;
+            --success-soft: rgba(16, 185, 129, 0.12);
+            --success-border: rgba(16, 185, 129, 0.35);
+            --shadow-app: 0 20px 50px -15px rgba(0, 0, 0, 0.6);
+            --shadow-card: 0 2px 8px rgba(0, 0, 0, 0.25);
+        }
+
+        /* ==========================================================================
+           RESET I KONTENER MOBILNY (MOBILE-FIRST, MAX 480px)
+           ========================================================================== */
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-outer);
+            color: var(--text-main);
+            line-height: 1.5;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            transition: background-color 0.25s ease, color 0.25s ease;
+        }
+
+        .app-shell {
+            width: 100%;
+            max-width: 480px;
+            min-height: 100vh;
+            background-color: var(--bg-app);
+            box-shadow: var(--shadow-app);
+            display: flex;
+            flex-direction: column;
+            transition: background-color 0.25s ease;
+        }
+
+        @media (min-width: 520px) {
+            body {
+                padding: 20px 16px;
+            }
+            .app-shell {
+                min-height: calc(100vh - 40px);
+                border-radius: 24px;
+                overflow: hidden;
+                border: 1px solid var(--border-color);
+            }
+        }
+
+        /* ==========================================================================
+           NAGŁÓWEK PRZEWODNIKA I PASEK POSTĘPU
+           ========================================================================== */
+        .app-header {
+            background-color: var(--bg-card);
+            padding: 20px 18px 16px;
+            border-bottom: 1px solid var(--border-color);
+            position: sticky;
+            top: 0;
+            z-index: 20;
+        }
+
+        /* Kontener na pełnoszerokościowe logo wycieczki */
+        .header-logo {
+            width: 100%;
+            margin-bottom: 14px;
+            border-radius: 12px;
+            overflow: hidden;
+            background-color: var(--bg-info);
+            border: 1px solid var(--border-color);
+        }
+
+        .header-logo img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .header-logo.is-missing {
+            border-style: dashed;
+            border-width: 1.5px;
+            border-color: color-mix(in srgb, var(--accent) 35%, var(--border-color));
+            padding: 18px 14px;
+            text-align: center;
+        }
+
+        .header-logo.is-missing img {
+            display: none;
+        }
+
+        .logo-fallback {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            color: var(--text-muted);
+            font-size: 0.8rem;
+        }
+
+        .header-logo.is-missing .logo-fallback {
+            display: flex;
+        }
+
+        .logo-fallback code {
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--accent);
+            background-color: var(--accent-soft);
+            padding: 3px 8px;
+            border-radius: 6px;
+        }
+
+        .header-top {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .header-title {
+            font-size: 1.35rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            line-height: 1.25;
+        }
+
+        .header-subtitle {
+            font-size: 0.875rem;
+            color: var(--text-muted);
+            margin-top: 3px;
+        }
+
+        /* Kompaktowy przycisk zmiany motywu */
+        .icon-btn {
+            background-color: var(--bg-info);
+            border: 1px solid var(--border-color);
+            color: var(--text-main);
+            width: 40px;
+            height: 40px;
+            border-radius: 12px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            flex-shrink: 0;
+            transition: background-color 0.2s ease, border-color 0.2s ease;
+        }
+
+        .icon-btn:active {
+            transform: scale(0.95);
+        }
+
+        /* Pasek postępu */
+        .progress-box {
+            margin-top: 14px;
+        }
+
+        .progress-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-bottom: 6px;
+            color: var(--text-muted);
+        }
+
+        .progress-meta strong {
+            color: var(--text-main);
+        }
+
+        .progress-track {
+            width: 100%;
+            height: 8px;
+            background-color: var(--bg-info);
+            border-radius: 999px;
+            overflow: hidden;
+            border: 1px solid var(--border-color);
+        }
+
+        .progress-fill {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, var(--accent), var(--success));
+            border-radius: 999px;
+            transition: width 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        /* Kompaktowe przyciski akcji */
+        .toolbar {
+            display: flex;
+            gap: 8px;
+            margin-top: 12px;
+        }
+
+        .tool-btn {
+            flex: 1;
+            background-color: var(--bg-info);
+            border: 1px solid var(--border-color);
+            color: var(--text-main);
+            padding: 9px 10px;
+            border-radius: 10px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            transition: all 0.2s ease;
+        }
+
+        .tool-btn:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+
+        .tool-btn:active {
+            transform: scale(0.98);
+        }
+
+        /* ==========================================================================
+           LISTA PUNKTÓW TRASY: <div><details><summary>
+           ========================================================================== */
+        .route-list {
+            padding: 16px 14px 28px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            flex: 1;
+        }
+
+        .stop-card {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow-card);
+            overflow: hidden;
+            transition: border-color 0.2s ease, background-color 0.25s ease;
+        }
+
+        /* Wyróżnienie punktu oznaczonego jako odwiedzony */
+        .stop-card.is-visited {
+            border-color: var(--success-border);
+        }
+
+        .stop-card.is-visited .stop-number {
+            background-color: var(--success);
+            color: #ffffff;
+            border-color: var(--success);
+        }
+
+        .stop-card.is-visited .stop-title {
+            text-decoration: line-through;
+            color: var(--text-muted);
+        }
+
+        /* Duży, wygodny obszar dotykowy dla <summary> */
+        summary.stop-summary {
+            list-style: none;
+            cursor: pointer;
+            padding: 14px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            min-height: 68px;
+            user-select: none;
+            transition: background-color 0.2s ease;
+        }
+
+        summary.stop-summary::-webkit-details-marker {
+            display: none;
+        }
+
+        summary.stop-summary:active {
+            background-color: var(--bg-card-hover);
+        }
+
+        summary.stop-summary:focus-visible {
+            outline: 2px solid var(--accent);
+            outline-offset: -2px;
+        }
+
+        /* Numer punktu w kółku */
+        .stop-number {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background-color: var(--accent-soft);
+            color: var(--accent);
+            border: 1px solid color-mix(in srgb, var(--accent) 25%, transparent);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 0.95rem;
+            flex-shrink: 0;
+            transition: all 0.25s ease;
+        }
+
+        .stop-heading {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .stop-title {
+            font-size: 1rem;
+            font-weight: 600;
+            line-height: 1.3;
+            color: var(--text-main);
+            transition: color 0.2s ease;
+        }
+
+        .stop-meta {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            margin-top: 2px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        /* Obracająca się strzałka */
+        .chevron {
+            width: 20px;
+            height: 20px;
+            color: var(--text-muted);
+            flex-shrink: 0;
+            transition: transform 0.25s cubic-bezier(0.4, 0, 0.2, 1), color 0.2s ease;
+        }
+
+        details[open] > summary.stop-summary .chevron {
+            transform: rotate(180deg);
+            color: var(--accent);
+        }
+
+        details[open] > summary.stop-summary {
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        /* ==========================================================================
+           ROZWINIĘTA TREŚĆ PUNKTU Z PŁYNNĄ ANIMACJĄ
+           ========================================================================== */
+        .stop-body {
+            padding: 14px 14px 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            animation: expandFade 0.28s ease-out;
+        }
+
+        @keyframes expandFade {
+            from {
+                opacity: 0;
+                transform: translateY(-6px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .stop-description {
+            font-size: 0.92rem;
+            color: var(--text-main);
+            line-height: 1.55;
+        }
+
+        /* Miejsce na zdjęcie / obrazek z eleganckim kontenerem i fallbackiem */
+        .stop-figure {
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .stop-photo {
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            border-radius: 12px;
+            overflow: hidden;
+            background: linear-gradient(135deg, var(--bg-info), var(--bg-card-hover));
+            border: 1px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-muted);
+            font-size: 0.8rem;
+            position: relative;
+        }
+
+        .stop-photo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: opacity 0.3s ease, transform 0.35s ease;
+        }
+
+        /* Estetyczny fallback, gdy plik w folderze images/ jeszcze nie istnieje */
+        .stop-photo.is-missing {
+            border-style: dashed;
+            border-width: 1.5px;
+            border-color: color-mix(in srgb, var(--accent) 35%, var(--border-color));
+            background-color: var(--bg-info);
+            padding: 16px;
+            text-align: center;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .stop-photo.is-missing img {
+            display: none;
+        }
+
+        .photo-fallback {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            color: var(--text-muted);
+        }
+
+        .stop-photo.is-missing .photo-fallback {
+            display: flex;
+        }
+
+        .photo-fallback code {
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+            font-size: 0.78rem;
+            font-weight: 600;
+            color: var(--accent);
+            background-color: var(--accent-soft);
+            padding: 3px 8px;
+            border-radius: 6px;
+        }
+
+        .stop-caption {
+            font-size: 0.76rem;
+            color: var(--text-muted);
+            padding-left: 2px;
+            line-height: 1.35;
+        }
+
+        /* Karta z praktycznymi wskazówkami */
+        .info-grid {
+            background-color: var(--bg-info);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 12px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            font-size: 0.84rem;
+        }
+
+        .info-row {
+            display: flex;
+            gap: 8px;
+            align-items: flex-start;
+        }
+
+        .info-label {
+            font-weight: 600;
+            color: var(--text-main);
+            min-width: 72px;
+            flex-shrink: 0;
+        }
+
+        .info-value {
+            color: var(--text-muted);
+        }
+
+        /* Notatka własna użytkownika (opcjonalne miejsce) */
+        .note-box {
+            width: 100%;
+            background-color: var(--bg-info);
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            padding: 10px 12px;
+            font-family: inherit;
+            font-size: 0.85rem;
+            color: var(--text-main);
+            resize: vertical;
+            min-height: 58px;
+        }
+
+        .note-box:focus {
+            outline: none;
+            border-color: var(--accent);
+        }
+
+        /* Dolny rząd przycisków wewnątrz punktu */
+        .stop-actions {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        .btn-visited,
+        .btn-map {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            min-height: 44px;
+            padding: 10px 12px;
+            border-radius: 12px;
+            font-size: 0.875rem;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+            transition: all 0.2s ease;
+            border: 1px solid transparent;
+        }
+
+        .btn-visited {
+            background-color: var(--bg-info);
+            border-color: var(--border-color);
+            color: var(--text-main);
+        }
+
+        .btn-visited input[type="checkbox"] {
+            width: 16px;
+            height: 16px;
+            accent-color: var(--success);
+            cursor: pointer;
+        }
+
+        .stop-card.is-visited .btn-visited {
+            background-color: var(--success-soft);
+            border-color: var(--success-border);
+            color: var(--success);
+        }
+
+        .btn-map {
+            background-color: var(--accent);
+            color: #ffffff;
+        }
+
+        .btn-map:hover {
+            background-color: var(--accent-hover);
+        }
+
+        .btn-map:active,
+        .btn-visited:active {
+            transform: scale(0.98);
+        }
+
+        /* Lista linków w sekcji "Dla spragnionych więcej" */
+        .extra-links {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .extra-link {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            padding: 12px 14px;
+            background-color: var(--bg-info);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            color: var(--accent);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 600;
+            transition: border-color 0.2s ease, background-color 0.2s ease;
+        }
+
+        .extra-link:hover,
+        .extra-link:active {
+            border-color: var(--accent);
+            background-color: var(--accent-soft);
+        }
+
+        .extra-link svg {
+            flex-shrink: 0;
+        }
+
+        /* ==========================================================================
+           STOPKA
+           ========================================================================== */
+        .app-footer {
+            text-align: center;
+            padding: 14px 16px 22px;
+            font-size: 0.78rem;
+            color: var(--text-muted);
+            border-top: 1px solid var(--border-color);
+            background-color: var(--bg-card);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="app-shell">
+        <!-- ==================================================================
+             NAGŁÓWEK PRZEWODNIKA
+             ================================================================== -->
+        <header class="app-header">
+            <!-- Pełnoszerokościowe logo trasy: wrzuć plik logo.png obok index.html -->
+            <div class="header-logo">
+                <img src="logo.png" alt="Logo wycieczki - Śladami Jepa Gambardelli" onerror="this.closest('.header-logo').classList.add('is-missing');">
+                <div class="logo-fallback" aria-hidden="true">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+                    <span>Dodaj logo obok pliku index.html:</span>
+                    <code>logo.png</code>
+                </div>
+            </div>
+
+            <div class="header-top">
+                <div>
+                    <h1 class="header-title">Tematyczna wycieczka po Rzymie: Śladami Jepa Gambardelli</h1>
+                    <p class="header-subtitle">5 przystanków</p>
+                </div>
+
+                <!-- Przełącznik motywu jasny / ciemny -->
+                <button id="themeToggle" class="icon-btn" type="button" aria-label="Przełącz motyw jasny/ciemny" title="Zmień motyw">
+                    <svg id="iconMoon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+                    </svg>
+                    <svg id="iconSun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none;">
+                        <circle cx="12" cy="12" r="5"/>
+                        <line x1="12" y1="1" x2="12" y2="3"/>
+                        <line x1="12" y1="21" x2="12" y2="23"/>
+                        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
+                        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+                        <line x1="1" y1="12" x2="3" y2="12"/>
+                        <line x1="21" y1="12" x2="23" y2="12"/>
+                        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/>
+                        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+                    </svg>
+                </button>
+            </div>
+
+            <!-- Pasek postępu odwiedzonych punktów -->
+            <div class="progress-box">
+                <div class="progress-meta">
+                    <span>Postęp trasy</span>
+                    <strong id="progressText">Odwiedzone: 0 / 5</strong>
+                </div>
+                <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="5" aria-valuenow="0" id="progressBar">
+                    <div class="progress-fill" id="progressFill"></div>
+                </div>
+            </div>
+
+            <!-- Kompaktowe przyciski Rozwiń / Zwiń -->
+            <div class="toolbar">
+                <button id="expandAllBtn" class="tool-btn" type="button">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+                    Rozwiń wszystkie
+                </button>
+                <button id="collapseAllBtn" class="tool-btn" type="button">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>
+                    Zwiń wszystkie
+                </button>
+            </div>
+        </header>
+
+        <!-- ==================================================================
+             LISTA PUNKTÓW DO ODWIEDZENIA
+             Aby dodać kolejny punkt, skopiuj dowolny blok <div class="stop-card">
+             i zmień jego atrybut data-stop-id="punkt-X"
+             ================================================================== -->
+        <main class="route-list" id="routeList">
+
+            <!-- ───────────────────── PUNKT 1 ───────────────────── -->
+            <div class="stop-card" data-stop-id="punkt-1">
+                <details>
+                    <summary class="stop-summary">
+                        <span class="stop-number">1</span>
+                        <div class="stop-heading">
+                            <h2 class="stop-title">Informacje ogólne</h2>
+                            <p class="stop-meta">Wstęp do trasy • Kontekst filmowy</p>
+                        </div>
+                        <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+                    </summary>
+
+                    <div class="stop-body">
+                        <p class="stop-description">
+                            Film „Wielkie piękno” (La Grande Bellezza) w reżyserii Paolo Sorrentino to wizualna oda do Rzymu, która ukazuje miasto jako miejsce pełne melancholii, ukrytych skarbów i barokowego przepychu. Zamiast typowych pocztówkowych widoków, film prowadzi widza przez zamknięte ogrody, prywatne pałace i nocne place, tworząc oniryczną atmosferę „wiecznego miasta”. Zwiedzanie Rzymu tym szlakiem pozwala poczuć dekadencki klimat życia Jepa Gambardelli.
+                        </p>
+
+                        <!-- Miejsce na zdjęcie: wrzuć plik do folderu images/ -->
+                        <figure class="stop-figure">
+                            <div class="stop-photo">
+                                <img src="images/punkt-1.png" alt="Jep Gambardella na tarasie z widokiem na Koloseum i Rzym w filmie Wielkie piękno" onerror="this.closest('.stop-photo').classList.add('is-missing');">
+                                <div class="photo-fallback" aria-hidden="true">
+                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+                                    <span>Dodaj zdjęcie w folderze projektu:</span>
+                                    <code>images/punkt-1.png</code>
+                                </div>
+                            </div>
+                            <figcaption class="stop-caption">Taras Jepa Gambardelli z widokiem na Koloseum — kadr z „Wielkiego piękna”</figcaption>
+                        </figure>
+
+                        <div class="info-grid">
+                            <div class="info-row">
+                                <span class="info-label">Godziny:</span>
+                                <span class="info-value">Dostępne całą dobę</span>
+                            </div>
+                            <div class="info-row">
+                                <span class="info-label">Wstęp:</span>
+                                <span class="info-value">Bezpłatny</span>
+                            </div>
+                            <div class="info-row">
+                                <span class="info-label">Wskazówka:</span>
+                                <span class="info-value">Najlepsze światło do zdjęć jest rano, zanim pojawi się duży ruch.</span>
+                            </div>
+                        </div>
+
+                        <textarea class="note-box" placeholder="Twoja notatka do tego punktu (zapisuje się automatycznie)..."></textarea>
+
+                        <div class="stop-actions">
+                            <label class="btn-visited">
+                                <input type="checkbox" class="visited-checkbox">
+                                <span>Odwiedzone</span>
+                            </label>
+                            <a class="btn-map" href="https://www.google.com/maps/search/?api=1&query=Rynek+Glowny" target="_blank" rel="noopener noreferrer">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                                Pokaż na mapie
+                            </a>
+                        </div>
+                    </div>
+                </details>
+            </div>
+
+            <!-- ───────────────────── PUNKT 2 ───────────────────── -->
+            <div class="stop-card" data-stop-id="punkt-2">
+                <details>
+                    <summary class="stop-summary">
+                        <span class="stop-number">2</span>
+                        <div class="stop-heading">
+                            <h2 class="stop-title">Punkt Widokowy na Wzgórzu</h2>
+                            <p class="stop-meta">15 min spacerem • Panorama miasta</p>
+                        </div>
+                        <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+                    </summary>
+
+                    <div class="stop-body">
+                        <p class="stop-description">
+                            Malowniczy punkt z panoramą na całą okolicę. Warto zatrzymać się tu na chwilę, aby zrobić pamiątkowe zdjęcia.
+                        </p>
+
+                        <figure class="stop-figure">
+                            <div class="stop-photo">
+                                <img src="images/punkt-2.jpg" alt="Panorama miasta z punktu widokowego na wzgórzu" onerror="this.closest('.stop-photo').classList.add('is-missing');">
+                                <div class="photo-fallback" aria-hidden="true">
+                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+                                    <span>Dodaj zdjęcie w folderze projektu:</span>
+                                    <code>images/punkt-2.jpg</code>
+                                </div>
+                            </div>
+                            <figcaption class="stop-caption">Panorama z tarasu widokowego</figcaption>
+                        </figure>
+
+                        <div class="info-grid">
+                            <div class="info-row">
+                                <span class="info-label">Godziny:</span>
+                                <span class="info-value">Codziennie 6:00 – 22:00</span>
+                            </div>
+                            <div class="info-row">
+                                <span class="info-label">Wstęp:</span>
+                                <span class="info-value">Bezpłatny</span>
+                            </div>
+                            <div class="info-row">
+                                <span class="info-label">Wskazówka:</span>
+                                <span class="info-value">Wejście schodami od strony północnej jest mniej zatłoczone.</span>
+                            </div>
+                        </div>
+
+                        <textarea class="note-box" placeholder="Twoja notatka do tego punktu (zapisuje się automatycznie)..."></textarea>
+
+                        <div class="stop-actions">
+                            <label class="btn-visited">
+                                <input type="checkbox" class="visited-checkbox">
+                                <span>Odwiedzone</span>
+                            </label>
+                            <a class="btn-map" href="https://www.google.com/maps/search/?api=1&query=Punkt+Widokowy" target="_blank" rel="noopener noreferrer">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                                Pokaż na mapie
+                            </a>
+                        </div>
+                    </div>
+                </details>
+            </div>
+
+            <!-- ───────────────────── PUNKT 3 ───────────────────── -->
+            <div class="stop-card" data-stop-id="punkt-3">
+                <details>
+                    <summary class="stop-summary">
+                        <span class="stop-number">3</span>
+                        <div class="stop-heading">
+                            <h2 class="stop-title">Muzeum Historii Lokalnej</h2>
+                            <p class="stop-meta">45 min • Wystawa stała</p>
+                        </div>
+                        <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+                    </summary>
+
+                    <div class="stop-body">
+                        <p class="stop-description">
+                            Kameralne muzeum z wystawą poświęconą historii miasta, dawnym mapom oraz fotografiom sprzed lat.
+                        </p>
+
+                        <figure class="stop-figure">
+                            <div class="stop-photo">
+                                <img src="images/punkt-3.jpg" alt="Wnętrze wystawy w Muzeum Historii Lokalnej" onerror="this.closest('.stop-photo').classList.add('is-missing');">
+                                <div class="photo-fallback" aria-hidden="true">
+                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+                                    <span>Dodaj zdjęcie w folderze projektu:</span>
+                                    <code>images/punkt-3.jpg</code>
+                                </div>
+                            </div>
+                            <figcaption class="stop-caption">Wejście do Muzeum Historii Lokalnej</figcaption>
+                        </figure>
+
+                        <div class="info-grid">
+                            <div class="info-row">
+                                <span class="info-label">Godziny:</span>
+                                <span class="info-value">Wt–Nd 10:00 – 18:00 (Pon nieczynne)</span>
+                            </div>
+                            <div class="info-row">
+                                <span class="info-label">Wstęp:</span>
+                                <span class="info-value">Normalny 25 zł / Ulgowy 15 zł</span>
+                            </div>
+                            <div class="info-row">
+                                <span class="info-label">Wskazówka:</span>
+                                <span class="info-value">W czwartki wstęp na wystawę stałą jest bezpłatny.</span>
+                            </div>
+                        </div>
+
+                        <textarea class="note-box" placeholder="Twoja notatka do tego punktu (zapisuje się automatycznie)..."></textarea>
+
+                        <div class="stop-actions">
+                            <label class="btn-visited">
+                                <input type="checkbox" class="visited-checkbox">
+                                <span>Odwiedzone</span>
+                            </label>
+                            <a class="btn-map" href="https://www.google.com/maps/search/?api=1&query=Muzeum+Historii" target="_blank" rel="noopener noreferrer">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                                Pokaż na mapie
+                            </a>
+                        </div>
+                    </div>
+                </details>
+            </div>
+
+            <!-- ───────────────────── PUNKT 4 ───────────────────── -->
+            <div class="stop-card" data-stop-id="punkt-4">
+                <details>
+                    <summary class="stop-summary">
+                        <span class="stop-number">4</span>
+                        <div class="stop-heading">
+                            <h2 class="stop-title">Zabytkowy Park Miejski</h2>
+                            <p class="stop-meta">20 min spacerem • Odpoczynek</p>
+                        </div>
+                        <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+                    </summary>
+
+                    <div class="stop-body">
+                        <p class="stop-description">
+                            Spokojny odcinek trasy prowadzący przez zacienioną aleję starych dębów i ławek idealnych na krótki odpoczynek.
+                        </p>
+
+                        <figure class="stop-figure">
+                            <div class="stop-photo">
+                                <img src="images/punkt-4.jpg" alt="Aleja starych drzew w zabytkowym parku" onerror="this.closest('.stop-photo').classList.add('is-missing');">
+                                <div class="photo-fallback" aria-hidden="true">
+                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+                                    <span>Dodaj zdjęcie w folderze projektu:</span>
+                                    <code>images/punkt-4.jpg</code>
+                                </div>
+                            </div>
+                            <figcaption class="stop-caption">Aleja starych dębów w parku</figcaption>
+                        </figure>
+
+                        <div class="info-grid">
+                            <div class="info-row">
+                                <span class="info-label">Godziny:</span>
+                                <span class="info-value">Całą dobę</span>
+                            </div>
+                            <div class="info-row">
+                                <span class="info-label">Wstęp:</span>
+                                <span class="info-value">Bezpłatny</span>
+                            </div>
+                            <div class="info-row">
+                                <span class="info-label">Wskazówka:</span>
+                                <span class="info-value">Przy głównym stawie znajduje się źródełko z wodą pitną.</span>
+                            </div>
+                        </div>
+
+                        <textarea class="note-box" placeholder="Twoja notatka do tego punktu (zapisuje się automatycznie)..."></textarea>
+
+                        <div class="stop-actions">
+                            <label class="btn-visited">
+                                <input type="checkbox" class="visited-checkbox">
+                                <span>Odwiedzone</span>
+                            </label>
+                            <a class="btn-map" href="https://www.google.com/maps/search/?api=1&query=Park+Miejski" target="_blank" rel="noopener noreferrer">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                                Pokaż na mapie
+                            </a>
+                        </div>
+                    </div>
+                </details>
+            </div>
+
+            <!-- ───────────────────── PUNKT 5 ───────────────────── -->
+            <div class="stop-card" data-stop-id="punkt-5">
+                <details>
+                    <summary class="stop-summary">
+                        <span class="stop-number">5</span>
+                        <div class="stop-heading">
+                            <h2 class="stop-title">Kawiarnia w Centrum (Meta)</h2>
+                            <p class="stop-meta">Zakończenie trasy • Kawa i ciasto</p>
+                        </div>
+                        <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+                    </summary>
+
+                    <div class="stop-body">
+                        <p class="stop-description">
+                            Zwieńczenie trasy w przytulnej kawiarni. Świetne miejsce na podsumowanie wycieczki i spokojny powrót.
+                        </p>
+
+                        <figure class="stop-figure">
+                            <div class="stop-photo">
+                                <img src="images/punkt-5.jpg" alt="Kawiarnia na zakończenie trasy zwiedzania" onerror="this.closest('.stop-photo').classList.add('is-missing');">
+                                <div class="photo-fallback" aria-hidden="true">
+                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+                                    <span>Dodaj zdjęcie w folderze projektu:</span>
+                                    <code>images/punkt-5.jpg</code>
+                                </div>
+                            </div>
+                            <figcaption class="stop-caption">Zwieńczenie trasy w kawiarni</figcaption>
+                        </figure>
+
+                        <div class="info-grid">
+                            <div class="info-row">
+                                <span class="info-label">Godziny:</span>
+                                <span class="info-value">Codziennie 8:00 – 21:00</span>
+                            </div>
+                            <div class="info-row">
+                                <span class="info-label">Cena:</span>
+                                <span class="info-value">Kawa i ciasto ok. 30–40 zł</span>
+                            </div>
+                            <div class="info-row">
+                                <span class="info-label">Wskazówka:</span>
+                                <span class="info-value">W weekendy po południu warto usiąść w ogródku od podwórza.</span>
+                            </div>
+                        </div>
+
+                        <textarea class="note-box" placeholder="Twoja notatka do tego punktu (zapisuje się automatycznie)..."></textarea>
+
+                        <div class="stop-actions">
+                            <label class="btn-visited">
+                                <input type="checkbox" class="visited-checkbox">
+                                <span>Odwiedzone</span>
+                            </label>
+                            <a class="btn-map" href="https://www.google.com/maps/search/?api=1&query=Kawiarnia+Centrum" target="_blank" rel="noopener noreferrer">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                                Pokaż na mapie
+                            </a>
+                        </div>
+                    </div>
+                </details>
+            </div>
+
+            <!-- ────────── DLA SPRAGNIONYCH WIĘCEJ, LINKI ────────── -->
+            <div class="stop-card" data-stop-id="punkt-linki">
+                <details>
+                    <summary class="stop-summary">
+                        <span class="stop-number">+</span>
+                        <div class="stop-heading">
+                            <h2 class="stop-title">Dla spragnionych więcej, linki</h2>
+                            <p class="stop-meta">Dodatkowe materiały i inspiracje</p>
+                        </div>
+                        <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+                    </summary>
+
+                    <div class="stop-body">
+                        <p class="stop-description">
+                            Chcesz jeszcze głębiej wejść w klimat „Wielkiego piękna” i Rzymu? Poniżej znajdziesz przydatne linki:
+                        </p>
+
+                        <div class="extra-links">
+                            <a class="extra-link" href="https://www.turismoroma.it/en/itineraries/discovering-%E2%80%9C-great-beauty%E2%80%9D" target="_blank" rel="noopener noreferrer">
+                                <span>Turismo Roma [ang]</span>
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+                            </a>
+                            <a class="extra-link" href="https://pl.wikipedia.org/wiki/Wielkie_pi%C4%99kno" target="_blank" rel="noopener noreferrer">
+                                <span>Film „Wielkie piękno” – Wikipedia</span>
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+                            </a>
+                            <a class="extra-link" href="https://www.romeing.it/scenes-and-secrets-from-la-grande-bellezza" target="_blank" rel="noopener noreferrer">
+                                <span>Lokalizacje z filmu</span>
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+                            </a>
+                        </div>
+                    </div>
+                </details>
+            </div>
+
+        </main>
+
+        <!-- Stopka -->
+        <footer class="app-footer">
+            Postęp i notatki zapisują się automatycznie w pamięci Twojego telefonu.
+        </footer>
+    </div>
+
+    <!-- ======================================================================
+         LOGIKA JAVASCRIPT (bez zewnętrznych bibliotek)
+         ====================================================================== -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const STORAGE_VISITED = 'guide_visited_stops_v1';
+            const STORAGE_NOTES = 'guide_notes_v1';
+            const STORAGE_THEME = 'guide_theme_v1';
+
+            const htmlEl = document.documentElement;
+            const themeToggle = document.getElementById('themeToggle');
+            const iconMoon = document.getElementById('iconMoon');
+            const iconSun = document.getElementById('iconSun');
+
+            const expandAllBtn = document.getElementById('expandAllBtn');
+            const collapseAllBtn = document.getElementById('collapseAllBtn');
+            const progressText = document.getElementById('progressText');
+            const progressFill = document.getElementById('progressFill');
+            const progressBar = document.getElementById('progressBar');
+
+            const cards = Array.from(document.querySelectorAll('.stop-card'));
+            const trackableCards = cards.filter(c => c.querySelector('.visited-checkbox'));
+
+            // 1. Motyw jasny / ciemny
+            function applyTheme(theme) {
+                htmlEl.setAttribute('data-theme', theme);
+                const isDark = theme === 'dark';
+                iconMoon.style.display = isDark ? 'none' : 'block';
+                iconSun.style.display = isDark ? 'block' : 'none';
+                try { localStorage.setItem(STORAGE_THEME, theme); } catch (e) {}
+            }
+
+            try {
+                const savedTheme = localStorage.getItem(STORAGE_THEME);
+                if (savedTheme === 'dark' || savedTheme === 'light') {
+                    applyTheme(savedTheme);
+                }
+            } catch (e) {}
+
+            themeToggle.addEventListener('click', () => {
+                const next = htmlEl.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+                applyTheme(next);
+            });
+
+            // 2. Odczyt i zapis stanu "Odwiedzone" w localStorage
+            let visitedMap = {};
+            try {
+                visitedMap = JSON.parse(localStorage.getItem(STORAGE_VISITED) || '{}');
+            } catch (e) {
+                visitedMap = {};
+            }
+
+            let notesMap = {};
+            try {
+                notesMap = JSON.parse(localStorage.getItem(STORAGE_NOTES) || '{}');
+            } catch (e) {
+                notesMap = {};
+            }
+
+            function updateProgress() {
+                const total = trackableCards.length;
+                const visitedCount = trackableCards.filter(c => c.classList.contains('is-visited')).length;
+                const percent = total > 0 ? Math.round((visitedCount / total) * 100) : 0;
+
+                progressText.textContent = `Odwiedzone: ${visitedCount} / ${total}`;
+                progressFill.style.width = `${percent}%`;
+                progressBar.setAttribute('aria-valuemax', total);
+                progressBar.setAttribute('aria-valuenow', visitedCount);
+            }
+
+            cards.forEach(card => {
+                const id = card.dataset.stopId;
+                const checkbox = card.querySelector('.visited-checkbox');
+                const noteBox = card.querySelector('.note-box');
+
+                // Przywrócenie i obsługa stanu odwiedzenia (tylko dla kart z checkboxem)
+                if (checkbox) {
+                    if (visitedMap[id]) {
+                        checkbox.checked = true;
+                        card.classList.add('is-visited');
+                    }
+
+                    checkbox.addEventListener('change', () => {
+                        const isChecked = checkbox.checked;
+                        card.classList.toggle('is-visited', isChecked);
+                        visitedMap[id] = isChecked;
+                        try { localStorage.setItem(STORAGE_VISITED, JSON.stringify(visitedMap)); } catch (e) {}
+                        updateProgress();
+                    });
+                }
+
+                // Przywrócenie i zapis notatek
+                if (noteBox) {
+                    if (notesMap[id]) {
+                        noteBox.value = notesMap[id];
+                    }
+                    noteBox.addEventListener('input', () => {
+                        notesMap[id] = noteBox.value;
+                        try { localStorage.setItem(STORAGE_NOTES, JSON.stringify(notesMap)); } catch (e) {}
+                    });
+                }
+            });
+
+            updateProgress();
+
+            // 3. Przyciski "Rozwiń wszystkie" i "Zwiń wszystkie"
+            expandAllBtn.addEventListener('click', () => {
+                cards.forEach(card => {
+                    const d = card.querySelector('details');
+                    if (d) d.open = true;
+                });
+            });
+
+            collapseAllBtn.addEventListener('click', () => {
+                cards.forEach(card => {
+                    const d = card.querySelector('details');
+                    if (d) d.open = false;
+                });
+            });
+        });
+    </script>
+</body>
+</html>
