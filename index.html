@@ -410,6 +410,17 @@
             line-height: 1.55;
         }
 
+        .stop-description p + p {
+            margin-top: 8px;
+        }
+
+        .stop-list {
+            margin: 6px 0 6px 18px;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
         /* Miejsce na zdjęcie / obrazek z eleganckim kontenerem i fallbackiem */
         .stop-figure {
             margin: 0;
@@ -859,53 +870,54 @@
 
                         <textarea class="note-box" placeholder="Twoje notatki o przejazdach (linie, przesiadki, bilety)..."></textarea>
 
-                        <div class="stop-actions">
+                        <div class="stop-actions is-single">
                             <label class="btn-visited">
                                 <input type="checkbox" class="visited-checkbox">
                                 <span>Odwiedzone</span>
                             </label>
-                            <a class="btn-map" href="https://maps.app.goo.gl/6THMX9TzA7mBovJV9" target="_blank" rel="noopener noreferrer">
-                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-                                Pokaż na mapie
-                            </a>
                         </div>
                     </div>
                 </details>
             </div>
 
-            <!-- ───────────────────── PUNKT 2 ───────────────────── -->
+            <!-- ───────────────────── PUNKT 2 -> 3 ───────────────────── -->
             <div class="stop-card" data-stop-id="punkt-2">
                 <details>
                     <summary class="stop-summary">
                         <span class="stop-number">3</span>
                         <div class="stop-heading">
-                            <h2 class="stop-title">Punkt Widokowy na Wzgórzu</h2>
-                            <p class="stop-meta">15 min spacerem • Panorama miasta</p>
+                            <h2 class="stop-title">Wzgórze Janiculum</h2>
+                            <p class="stop-meta">Gianicolo • Wystrzał armatni o 12:00</p>
                         </div>
                         <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
                     </summary>
 
                     <div class="stop-body">
-                        <p class="stop-description">
-                            Malowniczy punkt z panoramą na całą okolicę. Warto zatrzymać się tu na chwilę, aby zrobić pamiątkowe zdjęcia.
-                        </p>
+                        <div class="stop-description">
+                            <p>Na wzgórzu Janiculum (wł. Gianicolo) codziennie odbywa się tradycyjny wystrzał armatni.</p>
+                            <ul class="stop-list">
+                                <li><strong>Kiedy:</strong> Każdego dnia dokładnie o 12:00 w południe</li>
+                                <li><strong>Gdzie:</strong> tuż obok pomnika Garibaldiego (działo znajduje się nieco poniżej murku tarasu).</li>
+                            </ul>
+                            <p><strong>Skąd ta tradycja?</strong> Zwyczaj wprowadził w 1847 roku papież Pius IX, aby zsynchronizować wszystkie dzwony kościelne w Rzymie i ułatwić mieszkańcom ustawianie zegarków. Pierwotnie armatę umieszczono w Zamku Świętego Anioła, a na wzgórze Janiculum przeniesiono ją w 1904 roku. Od tamtej pory wystrzał z haubicy (oczywiście ślepym nabojem) oddają żołnierze włoskiej armii.</p>
+                        </div>
 
                         <figure class="stop-figure">
                             <div class="stop-photo">
-                                <img src="images/punkt-2.jpg" alt="Panorama miasta z punktu widokowego na wzgórzu" onerror="this.closest('.stop-photo').classList.add('is-missing');">
+                                <img src="images/punkt-2.jpg" alt="Panorama miasta z punktu widokowego na wzgórzu Janiculum" onerror="this.closest('.stop-photo').classList.add('is-missing');">
                                 <div class="photo-fallback" aria-hidden="true">
                                     <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
                                     <span>Dodaj zdjęcie w folderze projektu:</span>
                                     <code>images/punkt-2.jpg</code>
                                 </div>
                             </div>
-                            <figcaption class="stop-caption">Panorama z tarasu widokowego</figcaption>
+                            <figcaption class="stop-caption">Taras widokowy Piazzale Giuseppe Garibaldi na wzgórzu Janiculum</figcaption>
                         </figure>
 
                         <div class="info-grid">
                             <div class="info-row">
                                 <span class="info-label">Godziny:</span>
-                                <span class="info-value">Codziennie 6:00 – 22:00</span>
+                                <span class="info-value">Codziennie 6:00 – 22:00 (wystrzał o 12:00)</span>
                             </div>
                             <div class="info-row">
                                 <span class="info-label">Wstęp:</span>
@@ -913,7 +925,7 @@
                             </div>
                             <div class="info-row">
                                 <span class="info-label">Wskazówka:</span>
-                                <span class="info-value">Wejście schodami od strony północnej jest mniej zatłoczone.</span>
+                                <span class="info-value">Zajmij miejsce przy murku na kilka minut przed południem.</span>
                             </div>
                         </div>
 
@@ -924,7 +936,7 @@
                                 <input type="checkbox" class="visited-checkbox">
                                 <span>Odwiedzone</span>
                             </label>
-                            <a class="btn-map" href="https://www.google.com/maps/search/?api=1&query=Punkt+Widokowy" target="_blank" rel="noopener noreferrer">
+                            <a class="btn-map" href="https://maps.app.goo.gl/DaoxyPAi8K8XhV1TA" target="_blank" rel="noopener noreferrer">
                                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
                                 Pokaż na mapie
                             </a>
@@ -933,13 +945,13 @@
                 </details>
             </div>
 
-            <!-- ───────────────────── PUNKT 3 ───────────────────── -->
+            <!-- ───────────────────── PUNKT 3 -> 4 ───────────────────── -->
             <div class="stop-card" data-stop-id="punkt-3">
                 <details>
                     <summary class="stop-summary">
                         <span class="stop-number">4</span>
                         <div class="stop-heading">
-                            <h2 class="stop-title">Muzeum Historii Lokalnej</h2>
+                            <h2 class="stop-title">Fontanna dell'Acqua Paola</h2>
                             <p class="stop-meta">45 min • Wystawa stała</p>
                         </div>
                         <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
@@ -993,109 +1005,54 @@
                 </details>
             </div>
 
-            <!-- ───────────────────── PUNKT 4 ───────────────────── -->
+            <!-- ───────────────────── PUNKT 4 -> 5 ───────────────────── -->
             <div class="stop-card" data-stop-id="punkt-4">
                 <details>
                     <summary class="stop-summary">
                         <span class="stop-number">5</span>
                         <div class="stop-heading">
-                            <h2 class="stop-title">Zabytkowy Park Miejski</h2>
-                            <p class="stop-meta">20 min spacerem • Odpoczynek</p>
+                            <h2 class="stop-title">Tempietto del Bramante</h2>
+                            <p class="stop-meta">Wt–Nd 10:00–18:00 • San Pietro in Montorio</p>
                         </div>
                         <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
                     </summary>
 
                     <div class="stop-body">
-                        <p class="stop-description">
-                            Spokojny odcinek trasy prowadzący przez zacienioną aleję starych dębów i ławek idealnych na krótki odpoczynek.
-                        </p>
+                        <div class="stop-description">
+                            <p><strong>Czynne tylko od 10:00 do 18:00.</strong></p>
+                            <p>Mała, renesansowa świątynia na dziedzińcu San Pietro in Montorio, gdzie Jep spotyka matkę szukającą swojej córki.</p>
+                            <p><em>Da martedì a domenica ore 10.00-18.00 (ultimo ingresso ore 17.30)</em></p>
+                            <p>Na wzgórzu Janikulum, w kompleksie San Pietro in Montorio, stoi ten niewielki klejnot architektury, obecnie część Królewskiej Akademii Hiszpańskiej.</p>
+                            <p>Tempietto zostało zbudowane przez Donato Bramantego, prawdopodobnie między 1502 a 1509 rokiem, choć budynek został zlecony przez hiszpańską rodzinę królewską w celu wypełnienia przysięgi złożonej przy narodzinach ich pierworodnego syna, Giovanniego, który zmarł przedwcześnie w 1497 roku.</p>
+                            <p>Bramante zastosował klasyczną formę tolosu, czyli okrągłej świątyni peripterycznej, projektując okrągły budynek z kopułą, otoczony od zewnątrz 16 granitowymi kolumnami, których liczbę Witruwiusz uznał za doskonałą. Zaprojektował go również jako martyrium w miejscu, gdzie według tradycji ukrzyżowano św. Piotra.</p>
+                            <p>Konstrukcja charakteryzuje się zewnętrzną kolumnadą wspartą na krótkich, okrągłych schodach, zwieńczonych balustradą, z której wznosi się półkulista kopuła z latarnią, częściowo zmodyfikowana przez XVII-wieczne interwencje. Kopuła jest niewątpliwie najbardziej złożonym i niezwykłym elementem architektonicznym budowli; Bramante zaprojektował ją na wzór starożytnych Rzymian, zbudowaną z betonu i umieszczoną na tamburze ozdobionym pilastrami, tworzącymi rząd nałożony na kolumny.</p>
+                            <p>Wnętrze, na planie koła, jest skromne, ale wydaje się znacznie większe dzięki obecności wysokich, głębokich nisz wzdłuż ścian, z których cztery mieszczą małe posągi ewangelistów. W ołtarzu znajduje się figura św. Piotra, wykonana przez nieznanego artystę z XVI-wiecznej szkoły lombardzkiej.</p>
+                            <p>Bogata posadzka w całości wykonana jest z polichromowanych marmurowych płytek w stylu Cosmata. Pod okrągłą salą znajduje się pozbawiona ozdób krypta, w której kamienna tablica na posadzce chroni otwór, który rzekomo pozostawił po sobie krzyż św. Piotra.</p>
+                        </div>
 
                         <figure class="stop-figure">
                             <div class="stop-photo">
-                                <img src="images/punkt-4.jpg" alt="Aleja starych drzew w zabytkowym parku" onerror="this.closest('.stop-photo').classList.add('is-missing');">
+                                <img src="images/punkt-5-1.jpg" alt="Tempietto del Bramante na dziedzińcu San Pietro in Montorio" onerror="this.closest('.stop-photo').classList.add('is-missing');">
                                 <div class="photo-fallback" aria-hidden="true">
                                     <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
                                     <span>Dodaj zdjęcie w folderze projektu:</span>
-                                    <code>images/punkt-4.jpg</code>
+                                    <code>images/punkt-5-1.jpg</code>
                                 </div>
                             </div>
-                            <figcaption class="stop-caption">Aleja starych dębów w parku</figcaption>
+                            <figcaption class="stop-caption">Tempietto del Bramante na dziedzińcu San Pietro in Montorio</figcaption>
                         </figure>
-
-                        <div class="info-grid">
-                            <div class="info-row">
-                                <span class="info-label">Godziny:</span>
-                                <span class="info-value">Całą dobę</span>
-                            </div>
-                            <div class="info-row">
-                                <span class="info-label">Wstęp:</span>
-                                <span class="info-value">Bezpłatny</span>
-                            </div>
-                            <div class="info-row">
-                                <span class="info-label">Wskazówka:</span>
-                                <span class="info-value">Przy głównym stawie znajduje się źródełko z wodą pitną.</span>
-                            </div>
-                        </div>
-
-                        <textarea class="note-box" placeholder="Twoja notatka do tego punktu (zapisuje się automatycznie)..."></textarea>
-
-                        <div class="stop-actions">
-                            <label class="btn-visited">
-                                <input type="checkbox" class="visited-checkbox">
-                                <span>Odwiedzone</span>
-                            </label>
-                            <a class="btn-map" href="https://www.google.com/maps/search/?api=1&query=Park+Miejski" target="_blank" rel="noopener noreferrer">
-                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-                                Pokaż na mapie
-                            </a>
-                        </div>
-                    </div>
-                </details>
-            </div>
-
-            <!-- ───────────────────── PUNKT 5 ───────────────────── -->
-            <div class="stop-card" data-stop-id="punkt-5">
-                <details>
-                    <summary class="stop-summary">
-                        <span class="stop-number">6</span>
-                        <div class="stop-heading">
-                            <h2 class="stop-title">Kawiarnia w Centrum (Meta)</h2>
-                            <p class="stop-meta">Zakończenie trasy • Kawa i ciasto</p>
-                        </div>
-                        <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
-                    </summary>
-
-                    <div class="stop-body">
-                        <p class="stop-description">
-                            Zwieńczenie trasy w przytulnej kawiarni. Świetne miejsce na podsumowanie wycieczki i spokojny powrót.
-                        </p>
 
                         <figure class="stop-figure">
                             <div class="stop-photo">
-                                <img src="images/punkt-5.jpg" alt="Kawiarnia na zakończenie trasy zwiedzania" onerror="this.closest('.stop-photo').classList.add('is-missing');">
+                                <img src="images/punkt-5-2.png" alt="Wnętrze lub kolumnada Tempietto del Bramante" onerror="this.closest('.stop-photo').classList.add('is-missing');">
                                 <div class="photo-fallback" aria-hidden="true">
                                     <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
-                                    <span>Dodaj zdjęcie w folderze projektu:</span>
-                                    <code>images/punkt-5.jpg</code>
+                                    <span>Dodaj drugie zdjęcie w folderze projektu:</span>
+                                    <code>images/punkt-5-2.png</code>
                                 </div>
                             </div>
-                            <figcaption class="stop-caption">Zwieńczenie trasy w kawiarni</figcaption>
+                            <figcaption class="stop-caption">Drugie ujęcie Tempietto del Bramante (np. kolumnada lub wnętrze)</figcaption>
                         </figure>
-
-                        <div class="info-grid">
-                            <div class="info-row">
-                                <span class="info-label">Godziny:</span>
-                                <span class="info-value">Codziennie 8:00 – 21:00</span>
-                            </div>
-                            <div class="info-row">
-                                <span class="info-label">Cena:</span>
-                                <span class="info-value">Kawa i ciasto ok. 30–40 zł</span>
-                            </div>
-                            <div class="info-row">
-                                <span class="info-label">Wskazówka:</span>
-                                <span class="info-value">W weekendy po południu warto usiąść w ogródku od podwórza.</span>
-                            </div>
-                        </div>
 
                         <textarea class="note-box" placeholder="Twoja notatka do tego punktu (zapisuje się automatycznie)..."></textarea>
 
